@@ -31,14 +31,18 @@
 }
 
 /* spacing on all sections */
-/* #about, #services, #portfolio, #contact {
-    margin-top: 4rem;
-    padding-top: 4rem;
-} */
+#about, #education, #skills, #services, #portfolio, #contact {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+}
 #contact {
     padding-bottom: 4rem;
 }
 /* about section image css */
+.card {
+    margin: 1rem;
+}
+
 /* services section css */
 .servicesText.card {
     min-height:100px;
@@ -100,7 +104,7 @@
 }
 
 .xsmall-container{
-	margin: auto;
+    margin: auto;
 	max-width: 400px;
     width: 90%;
 }
