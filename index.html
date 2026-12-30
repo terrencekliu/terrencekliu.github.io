@@ -116,6 +116,69 @@
 
     <section id="portfolio" tabindex="-1" aria-labelledby="portfolio-title">
         <h2 id="portfolio-title">Projects</h2>
+        <article class="featured">
+            <div>
+                <p class="eyebrow">Featured project</p>
+                <h3>AuraStock</h3>
+                <p class="subtitle">Quantitative Investment Research Platform</p>
+                <p>Built a Python backtesting engine that runs simulations in parallel and
+                    compares risk and returns after trading costs. Integrated historical data
+                    from multiple providers and developed workflows for machine learning and
+                    portfolio optimization.</p>
+                <p>Evaluated 162 investment strategies on three schedules each, testing
+                    486 combinations in a single study.</p>
+                <ul role="list" class="skills" aria-label="AuraStock technologies">
+                    <li>Python</li>
+                    <li>pandas</li>
+                    <li>NumPy</li>
+                    <li>LightGBM</li>
+                </ul>
+            </div>
+            <figure class="replay">
+                <figcaption>Portfolio value <span>Fictional data</span></figcaption>
+                <!-- Five opening values from AuraStock's offline replay fixture. -->
+                <div class="plot" aria-hidden="true">
+                    <div class="axis-values">
+                        <span>$11,000</span><span>$10,500</span><span>$10,000</span><span>$9,500</span>
+                    </div>
+                    <svg viewBox="66 20 272 150" preserveAspectRatio="none" fill="none">
+                        <path d="M66 20H338 M66 70H338 M66 120H338 M66 170H338"
+                              stroke="currentColor" stroke-opacity=".45"/>
+                        <g stroke-width="3" stroke-linejoin="round">
+                            <polyline points="66,120 134,91.8 202,91.8 270,32.4 338,32.4" stroke="var(--series)"/>
+                            <polyline points="66,120 134,91.8 202,157.6 270,101.2 338,63.6"
+                                      stroke="currentColor" stroke-dasharray="6 4"/>
+                        </g>
+                    </svg>
+                    <div class="axis-days"><span>Day 1</span><span>Day 5</span></div>
+                </div>
+                <div class="legend" aria-hidden="true">
+                    <span>Momentum</span>
+                    <span>Buy and hold</span>
+                </div>
+                <p class="chart-summary">Both simulated portfolios started at $10,000.
+                    After five trading days, the momentum portfolio was worth $10,876
+                    and the buy-and-hold portfolio was worth $10,564.</p>
+                <details>
+                    <summary>Daily values</summary>
+                    <p id="data-label">Simulated portfolio values in US dollars</p>
+                    <div class="table-scroll" tabindex="0" role="region" aria-label="Daily values">
+                        <table aria-labelledby="data-label">
+                            <thead>
+                                <tr><th scope="col">Day</th><th scope="col">Momentum</th><th scope="col">Buy and hold</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">1</th><td>10,000</td><td>10,000</td></tr>
+                                <tr><th scope="row">2</th><td>10,282</td><td>10,282</td></tr>
+                                <tr><th scope="row">3</th><td>10,282</td><td>9,624</td></tr>
+                                <tr><th scope="row">4</th><td>10,876</td><td>10,188</td></tr>
+                                <tr><th scope="row">5</th><td>10,876</td><td>10,564</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </figure>
+        </article>
         <div class="project-grid">
             <article>
                 <h3>Tumbler</h3>

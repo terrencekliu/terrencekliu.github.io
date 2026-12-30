@@ -388,7 +388,7 @@ article {
     color: var(--muted);
 }
 
-.project-grid article {
+.featured, .project-grid article {
     box-shadow: 0 0.25rem 0.5rem rgb(20 40 57 / 5%), 0 0.75rem 1.5rem rgb(20 40 57 / 8%);
 }
 
@@ -409,9 +409,163 @@ article {
     }
 }
 
+.featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: var(--gap);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.featured h3 {
+    margin-block: 0.25rem;
+    font-size: 2rem;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.featured p + p, .featured .skills {
+    margin-top: 1rem;
+}
+
 #portfolio .skills {
     gap: 0.375rem;
     font-size: 0.875rem;
+}
+
+.replay {
+    --series: #80e2c8;
+    container-type: inline-size;
+    margin: 0;
+    padding: clamp(12px, 2vw, 24px);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 0.75rem;
+}
+
+.replay figcaption, .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.replay figcaption {
+    font-weight: 600;
+}
+
+.replay figcaption span {
+    color: var(--series);
+    font-size: 0.875rem;
+}
+
+.plot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-block: 1rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.axis-values, .axis-days {
+    display: flex;
+    justify-content: space-between;
+}
+
+.axis-values {
+    flex-direction: column;
+    text-align: right;
+    line-height: 1;
+}
+
+.plot svg {
+    width: 100%;
+    height: 9rem;
+    margin-block: 0.5em;
+    overflow: visible;
+}
+
+.axis-days {
+    grid-column: 2;
+}
+
+.replay summary {
+    margin-top: 0.5rem;
+    color: var(--series);
+}
+
+/* Keep a spoken summary when the plot fits. On narrow cards show it in place of the chart. */
+@container (width > 13rem) {
+    .chart-summary {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+@container (max-width: 13rem) {
+    .plot, .legend {
+        display: none;
+    }
+
+    .chart-summary {
+        margin-top: 1rem;
+    }
+}
+
+.table-scroll {
+    overflow-x: auto;
+    overflow-wrap: normal;
+}
+
+.replay table {
+    width: 100%;
+    text-align: right;
+    border-spacing: 0.25rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#data-label {
+    text-align: center;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.replay th:first-child {
+    text-align: left;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.legend span::before {
+    content: "";
+    width: 1.5rem;
+    border-top: 3px solid var(--series);
+}
+
+.legend span + span::before {
+    border-top: 3px dashed;
 }
 
 .preview {
@@ -614,6 +768,18 @@ main:focus-visible, main > section:focus-visible, footer:focus-visible {
     }
 }
 
+@media (max-width: 54rem) {
+    .featured {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .replay {
+        width: min(100%, 32rem);
+        justify-self: center;
+    }
+}
+
 @media (max-width: 44rem) {
     .project-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -650,7 +816,7 @@ main:focus-visible, main > section:focus-visible, footer:focus-visible {
 }
 
 @media print {
-    header, img, .preview, .intro-links, .skip-link {
+    header, img, .preview, .replay, .intro-links, .skip-link {
         display: none;
     }
 
@@ -663,11 +829,11 @@ main:focus-visible, main > section:focus-visible, footer:focus-visible {
         width: 100%;
     }
 
-    .project-grid, .project-grid article {
+    .project-grid, .featured, .project-grid article {
         grid-template-columns: 1fr;
     }
 
-    .employer, .school, .project-grid article {
+    .employer, .school, .featured, .project-grid article {
         box-shadow: none;
     }
 
