@@ -4,21 +4,29 @@ const toggle = nav.querySelector('button');
 const links = Array.from(nav.querySelectorAll('a'));
 const sections = links.map(link => document.querySelector(link.hash));
 
+function setButtonIcon(button, icon, label) {
+    button.querySelector('use').setAttribute('href', '#lucide-' + icon);
+    button.setAttribute('aria-label', label);
+    button.title = label;
+}
+
 function menuOpen() {
     return toggle.getAttribute('aria-expanded') === 'true';
 }
 
-function closeMenu() {
-    toggle.setAttribute('aria-expanded', 'false');
+function setMenuOpen(open) {
+    if (open === menuOpen()) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    setButtonIcon(toggle, open ? 'x' : 'menu', open ? 'Close menu' : 'Open menu');
 }
 
 toggle.hidden = false;
 toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(!menuOpen()));
+    setMenuOpen(!menuOpen());
 });
 
 function dismissOutside(event) {
-    if (menuOpen() && !nav.contains(event.target)) closeMenu();
+    if (menuOpen() && !nav.contains(event.target)) setMenuOpen(false);
 }
 
 document.addEventListener('pointerdown', dismissOutside);
@@ -26,14 +34,14 @@ document.addEventListener('click', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menuOpen()) {
-        closeMenu();
+        setMenuOpen(false);
         toggle.focus();
     }
 });
 
 for (const link of links) {
     link.addEventListener('click', () => {
-        closeMenu();
+        setMenuOpen(false);
         document.querySelector(link.hash).focus({ preventScroll: true });
     });
 }
@@ -61,7 +69,7 @@ function updateSection() {
 
 new ResizeObserver(() => {
     document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
-    if (!toggle.offsetWidth) closeMenu();
+    if (!toggle.offsetWidth) setMenuOpen(false);
     updateSection();
 }).observe(header);
 
@@ -81,7 +89,7 @@ let opener;
 
 function setZoom(enabled) {
     viewport.classList.toggle('zoomed', enabled);
-    zoom.textContent = enabled ? 'Zoom out' : 'Zoom in';
+    setButtonIcon(zoom, enabled ? 'zoom-out' : 'zoom-in', enabled ? 'Zoom out' : 'Zoom in');
     viewport.scrollTo(0, 0);
 }
 

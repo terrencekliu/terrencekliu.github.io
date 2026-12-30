@@ -23,7 +23,10 @@
 <header>
     <nav aria-label="Main">
         <a class="brand" href="#home">Terrence Liu</a>
-        <button hidden aria-expanded="false" aria-controls="menu">Menu</button>
+        <button type="button" hidden aria-expanded="false" aria-controls="menu"
+                aria-label="Open menu" title="Open menu">
+            <svg class="icon" aria-hidden="true"><use href="#lucide-menu"></use></svg>
+        </button>
         <ul id="menu" role="list">
             <li><a href="#services">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
@@ -39,11 +42,7 @@
             <h1 id="home-title">Terrence Liu</h1>
             <p class="headline">Software Development Engineer II at Amazon</p>
             <p class="location">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                </svg>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-map-pin"></use></svg>
                 Seattle, WA
             </p>
             <p>I’m a full-stack engineer with experience building publishing tools at Amazon.
@@ -183,6 +182,7 @@
             <article>
                 <h3>Tumbler</h3>
                 <a class="preview" href="images/web/tumblerAsset-2000.webp" aria-label="Enlarge Tumbler screenshot">
+                    <svg class="icon" aria-hidden="true"><use href="#lucide-zoom-in"></use></svg>
                     <img src="images/web/tumblerAsset-960.webp"
                          srcset="images/web/tumblerAsset-960.webp 960w, images/web/tumblerAsset-2000.webp 2000w"
                          sizes="(max-width: 44rem) 7rem, min(40vw - 14px, 450px)"
@@ -200,11 +200,14 @@
                     <li>MapKit</li>
                 </ul>
                 <a href="https://github.com/terrencekliu/TumblerApp"
-                   aria-label="View on GitHub – Tumbler">View on GitHub</a>
+                   aria-label="View on GitHub – Tumbler">
+                    View on GitHub <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"></use></svg>
+                </a>
             </article>
             <article>
                 <h3>My Tiny File System</h3>
                 <a class="preview" href="images/web/portfolioImage3-1200.webp" aria-label="Enlarge My Tiny File System screenshot">
+                    <svg class="icon" aria-hidden="true"><use href="#lucide-zoom-in"></use></svg>
                     <img src="images/web/portfolioImage3-1200.webp" width="1200" height="454" loading="lazy"
                          alt="Terminal output from a file system test">
                 </a>
@@ -217,6 +220,7 @@
             <article>
                 <h3>myTAR Archive</h3>
                 <a class="preview" href="images/web/portfolioImage2-1022.webp" aria-label="Enlarge myTAR Archive screenshot">
+                    <svg class="icon" aria-hidden="true"><use href="#lucide-zoom-in"></use></svg>
                     <img src="images/web/portfolioImage2-1022.webp" width="1022" height="504" loading="lazy"
                          alt="Terminal showing the contents of a test archive">
                 </a>
@@ -226,11 +230,14 @@
                     <li>C</li>
                 </ul>
                 <a href="https://github.com/terrencekliu/TAR-Archiver"
-                   aria-label="View on GitHub – myTAR Archive">View on GitHub</a>
+                   aria-label="View on GitHub – myTAR Archive">
+                    View on GitHub <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"></use></svg>
+                </a>
             </article>
             <article>
                 <h3>Basic Shell</h3>
                 <a class="preview" href="images/web/portfolioImage4-960.webp" aria-label="Enlarge Basic Shell screenshot">
+                    <svg class="icon" aria-hidden="true"><use href="#lucide-zoom-in"></use></svg>
                     <img src="images/web/portfolioImage4-960.webp" width="960" height="640" loading="lazy"
                          alt="A Basic Shell session listing files and running commands">
                 </a>
@@ -241,11 +248,14 @@
                     <li>Unix</li>
                 </ul>
                 <a href="https://github.com/terrencekliu/Basic-Shell"
-                   aria-label="View on GitHub – Basic Shell">View on GitHub</a>
+                   aria-label="View on GitHub – Basic Shell">
+                    View on GitHub <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"></use></svg>
+                </a>
             </article>
             <article>
                 <h3>Cops and Robber</h3>
                 <a class="preview" href="images/web/portfolioImage1-960.webp" aria-label="Enlarge Cops and Robber screenshot">
+                    <svg class="icon" aria-hidden="true"><use href="#lucide-zoom-in"></use></svg>
                     <img src="images/web/portfolioImage1-960.webp" width="960" height="640" loading="lazy"
                          alt="A player navigating a street grid with police cars">
                 </a>
@@ -255,7 +265,9 @@
                     <li>Java</li>
                 </ul>
                 <a href="https://github.com/terrencekliu/Cops-and-Robber-Project"
-                   aria-label="View on GitHub – Cops and Robber">View on GitHub</a>
+                   aria-label="View on GitHub – Cops and Robber">
+                    View on GitHub <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"></use></svg>
+                </a>
             </article>
         </div>
     </section>
@@ -339,10 +351,88 @@
 <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
         <h2 id="viewer-title">Project screenshot</h2>
-        <button type="button" id="zoom">Zoom in</button>
-        <button type="button" id="close-viewer" autofocus>Close</button>
+        <button type="button" id="zoom" aria-label="Zoom in" title="Zoom in">
+            <svg class="icon" aria-hidden="true"><use href="#lucide-zoom-in"></use></svg>
+        </button>
+        <button type="button" id="close-viewer" aria-label="Close screenshot" title="Close screenshot" autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#lucide-x"></use></svg>
+        </button>
     </div>
     <div class="viewer-image" tabindex="0" role="region" aria-label="Screenshot"></div>
 </dialog>
+
+<!-- Lucide v1.96.0 · https://lucide.dev/
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+The following Lucide icons are derived from the Feather project:
+
+arrow-up-right, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="icon-library">
+    <symbol id="lucide-menu" viewBox="0 0 24 24">
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+    </symbol>
+    <symbol id="lucide-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+    </symbol>
+    <symbol id="lucide-zoom-in" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" x2="16.65" y1="21" y2="16.65" />
+        <line x1="11" x2="11" y1="8" y2="14" />
+        <line x1="8" x2="14" y1="11" y2="11" />
+    </symbol>
+    <symbol id="lucide-zoom-out" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" x2="16.65" y1="21" y2="16.65" />
+        <line x1="8" x2="14" y1="11" y2="11" />
+    </symbol>
+    <symbol id="lucide-map-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+        <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="lucide-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+    </symbol>
+</svg>
 </body>
 </html>
