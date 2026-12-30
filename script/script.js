@@ -1,19 +1,113 @@
-// add class navbarDark on navbar scroll
-const header = document.querySelector('.navbar');
-const welcomePicture = document.querySelector('.bgimage');
+const header = document.querySelector('header');
+const nav = header.querySelector('nav');
+const toggle = nav.querySelector('button');
+const links = Array.from(nav.querySelectorAll('a'));
+const sections = links.map(link => document.querySelector(link.hash));
 
-window.onscroll = function() {
-    const top = window.scrollY;
-    if(top < welcomePicture.offsetHeight - header.offsetHeight) {
-        header.classList.remove('navbarDark');
-    } else {
-        header.classList.add('navbarDark');
+function menuOpen() {
+    return toggle.getAttribute('aria-expanded') === 'true';
+}
+
+function closeMenu() {
+    toggle.setAttribute('aria-expanded', 'false');
+}
+
+toggle.hidden = false;
+toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(!menuOpen()));
+});
+
+function dismissOutside(event) {
+    if (menuOpen() && !nav.contains(event.target)) closeMenu();
+}
+
+document.addEventListener('pointerdown', dismissOutside);
+document.addEventListener('click', dismissOutside);
+document.addEventListener('focusin', dismissOutside);
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuOpen()) {
+        closeMenu();
+        toggle.focus();
+    }
+});
+
+for (const link of links) {
+    link.addEventListener('click', () => {
+        closeMenu();
+        document.querySelector(link.hash).focus({ preventScroll: true });
+    });
+}
+
+let activeLink;
+
+function updateSection() {
+    const top = header.offsetHeight + Math.min(140, window.innerHeight / 4);
+    let index = sections.findLastIndex(section => section.getBoundingClientRect().top <= top);
+
+    // Education and Contact can share the last scroll position on tall screens.
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        const education = document.querySelector('#education');
+        index = location.hash === '#education' && education.getBoundingClientRect().top >= header.offsetHeight - 1
+            ? sections.indexOf(education)
+            : sections.length - 1;
+    }
+
+    const next = links[Math.max(0, index)];
+    if (activeLink === next) return;
+    activeLink?.removeAttribute('aria-current');
+    next.setAttribute('aria-current', 'location');
+    activeLink = next;
+}
+
+new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    if (!toggle.offsetWidth) closeMenu();
+    updateSection();
+}).observe(header);
+
+window.addEventListener('scroll', updateSection, { passive: true });
+window.addEventListener('resize', updateSection);
+window.addEventListener('hashchange', updateSection);
+document.addEventListener('toggle', updateSection, true);
+updateSection();
+
+// The preview links still open the image directly without dialog support.
+const viewer = document.querySelector('#viewer');
+const viewport = viewer.querySelector('.viewer-image');
+const zoom = viewer.querySelector('#zoom');
+const image = new Image();
+viewport.append(image);
+let opener;
+
+function setZoom(enabled) {
+    viewport.classList.toggle('zoomed', enabled);
+    zoom.textContent = enabled ? 'Zoom out' : 'Zoom in';
+    viewport.scrollTo(0, 0);
+}
+
+if (viewer.showModal) {
+    for (const link of document.querySelectorAll('.preview')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            opener = link;
+            viewer.querySelector('h2').textContent = link.closest('article').querySelector('h3').textContent;
+            image.alt = link.querySelector('img').alt;
+            image.src = link.href;
+            setZoom(false);
+            viewer.showModal();
+        });
     }
 }
-// collapse navbar after click on small devices
-const navLinks = document.querySelectorAll('.nav-item');
-const menuToggle = document.getElementById('navbarSupportedContent');
 
-navLinks.forEach((l) => {
-    l.addEventListener('click', () => { new bootstrap.Collapse(menuToggle).toggle() })
-})
+image.addEventListener('load', () => {
+    image.style.setProperty('--image-width', image.naturalWidth + 'px');
+});
+zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('zoomed')));
+image.addEventListener('click', () => zoom.click());
+viewer.querySelector('#close-viewer').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener('close', () => opener?.focus({ preventScroll: true }));
