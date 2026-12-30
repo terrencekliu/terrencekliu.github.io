@@ -1,6 +1,7 @@
 const header = document.querySelector('header');
 const nav = header.querySelector('nav');
-const toggle = nav.querySelector('button');
+const toggle = nav.querySelector('#menu-toggle');
+const themeToggle = nav.querySelector('#theme-toggle');
 const links = Array.from(nav.querySelectorAll('a'));
 const sections = links.map(link => document.querySelector(link.hash));
 
@@ -9,6 +10,29 @@ function setButtonIcon(button, icon, label) {
     button.setAttribute('aria-label', label);
     button.title = label;
 }
+
+function updateThemeButton() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    setButtonIcon(themeToggle, dark ? 'sun' : 'moon', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+updateThemeButton();
+themeToggle.hidden = false;
+systemDark.addEventListener('change', () => {
+    if (themePreference) return;
+    applyTheme();
+    updateThemeButton();
+});
+themeToggle.addEventListener('click', () => {
+    themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    updateThemeButton();
+    try {
+        localStorage.setItem('resume-theme', themePreference);
+    } catch {
+        // The choice still applies to this page.
+    }
+});
 
 function menuOpen() {
     return toggle.getAttribute('aria-expanded') === 'true';

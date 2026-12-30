@@ -12,10 +12,30 @@
     --mint: #eff7f5;
     --paper: #fff;
     --outline: #b8d0cb;
+    --card: var(--paper);
+    --navy: #142839;
+    --nav-highlight: var(--mint);
+    --control: var(--mint);
     --gap: 1.5rem;
     --header-height: 4rem;
     scroll-padding-top: var(--header-height);
     overflow-wrap: anywhere;
+}
+
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --ink: #f1f5f9;
+        --accent: #5eead4;
+        --muted: #cbd5e1;
+        --paper: #0f172a;
+        --mint: #132032;
+        --card: #1e293b;
+        --outline: #334155;
+        --navy: #091322;
+        --nav-highlight: var(--accent);
+        --control: #20394a;
+    }
 }
 
 * {
@@ -76,12 +96,12 @@ img {
 
 header {
     container-type: inline-size;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--navy);
+    color: #fff;
     box-shadow: 0 0.25rem 0.75rem rgb(20 40 57 / 16%);
 }
 
-header:has(button:not([hidden])) {
+header:has(#menu-toggle:not([hidden])) {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -109,7 +129,7 @@ nav a {
 }
 
 nav a:is(:hover, :focus-visible), #menu a[aria-current] {
-    color: var(--mint);
+    color: var(--nav-highlight);
     text-decoration: underline;
 }
 
@@ -118,10 +138,11 @@ nav a:is(:hover, :focus-visible), #menu a[aria-current] {
 }
 
 nav button:focus-visible {
-    outline-color: var(--paper);
+    outline-color: #fff;
 }
 
 .brand {
+    margin-inline-end: auto;
     font-size: 1.25rem;
     font-weight: 700;
 }
@@ -147,13 +168,13 @@ nav button:focus-visible {
     flex-shrink: 0;
 }
 
-nav button {
+button[hidden], #menu-toggle {
     display: none;
 }
 
 button {
     color: var(--accent);
-    background: var(--mint);
+    background: var(--control);
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -324,7 +345,7 @@ article {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    background: var(--paper);
+    background: var(--card);
     border: 1px solid var(--outline);
     border-radius: 1rem;
     padding: clamp(16px, 2.5vw, 24px);
@@ -480,8 +501,8 @@ article {
     container-type: inline-size;
     margin: 0;
     padding: clamp(12px, 2vw, 24px);
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--navy);
+    color: #fff;
     border-radius: 0.75rem;
 }
 
@@ -615,8 +636,8 @@ article {
     height: 32px;
     padding: 6px;
     border-radius: 50%;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--navy);
+    color: #fff;
 }
 
 .preview img {
@@ -658,7 +679,7 @@ body:has(dialog[open]) {
     padding: 0;
     border: none;
     border-radius: 0.75rem;
-    background: var(--paper);
+    background: var(--card);
     color: var(--ink);
 }
 
@@ -688,7 +709,7 @@ body:has(dialog[open]) {
 .viewer-image {
     overflow: auto;
     overscroll-behavior: contain;
-    background: var(--ink);
+    background: var(--navy);
 }
 
 .viewer-image:focus-visible {
@@ -744,9 +765,9 @@ main:focus-visible, main > section:focus-visible, footer:focus-visible {
 }
 
 @container (max-width: 54rem) {
-    nav:has(button:not([hidden])) {
+    nav:has(#menu-toggle:not([hidden])) {
         flex-wrap: nowrap;
-        gap: 0.5rem;
+        gap: 8px;
     }
 
     nav .brand {
@@ -757,18 +778,18 @@ main:focus-visible, main > section:focus-visible, footer:focus-visible {
         padding-block: 0.35rem;
     }
 
-    nav button:not([hidden]) {
+    #menu-toggle:not([hidden]) {
         display: grid;
     }
 
-    button[aria-expanded="false"]:not([hidden]) + #menu {
+    #menu-toggle[aria-expanded="false"]:not([hidden]) + #menu {
         display: none;
     }
 
-    nav button:not([hidden]) + #menu {
+    #menu-toggle:not([hidden]) + #menu {
         position: absolute;
         inset: 100% 0 auto;
-        background: var(--ink);
+        background: var(--navy);
         padding-inline: 5%;
         max-height: calc(100dvh - var(--header-height));
     }
@@ -781,9 +802,15 @@ main:focus-visible, main > section:focus-visible, footer:focus-visible {
     }
 }
 
-@container (max-width: 14rem) {
+@container (max-width: 16rem) {
     nav .brand {
         font-size: 1rem;
+    }
+
+    nav button {
+        width: 52px;
+        height: 52px;
+        font-size: 30px;
     }
 }
 

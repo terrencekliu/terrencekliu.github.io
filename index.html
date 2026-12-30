@@ -6,6 +6,20 @@
     <meta name="format-detection" content="telephone=no">
     <meta name="google-site-verification" content="1QQUTZDcWqglnN8qvv8KR6cXUVcS_K3TD4aR9XDIejE">
     <title>Terrence Liu | Software Development Engineer II</title>
+    <script>
+        // Resolve the theme before the stylesheet loads to avoid a flash on reload.
+        const systemDark = matchMedia('(prefers-color-scheme: dark)');
+        let themePreference;
+        try {
+            themePreference = localStorage.getItem('resume-theme');
+        } catch {
+            // Storage can be unavailable in a private or local preview.
+        }
+        function applyTheme() {
+            document.documentElement.dataset.theme = themePreference || (systemDark.matches ? 'dark' : 'light');
+        }
+        applyTheme();
+    </script>
     <link rel="stylesheet" href="style.css">
     <script defer src="script/script.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDZHHVJSL9"></script>
@@ -23,7 +37,7 @@
 <header>
     <nav aria-label="Main">
         <a class="brand" href="#home">Terrence Liu</a>
-        <button type="button" hidden aria-expanded="false" aria-controls="menu"
+        <button type="button" id="menu-toggle" hidden aria-expanded="false" aria-controls="menu"
                 aria-label="Open menu" title="Open menu">
             <svg class="icon" aria-hidden="true"><use href="#lucide-menu"></use></svg>
         </button>
@@ -34,6 +48,9 @@
             <li><a href="#education">Education</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
+        <button type="button" id="theme-toggle" hidden aria-label="Switch to dark mode">
+            <svg class="icon" aria-hidden="true"><use href="#lucide-moon"></use></svg>
+        </button>
     </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -380,7 +397,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 The following Lucide icons are derived from the Feather project:
 
-arrow-up-right, x, zoom-in, zoom-out
+arrow-up-right, moon, x, zoom-in, zoom-out
 
 The MIT License (MIT) (for the icons listed above)
 
@@ -405,6 +422,20 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="icon-library">
+    <symbol id="lucide-moon" viewBox="0 0 24 24">
+        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+    </symbol>
+    <symbol id="lucide-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+    </symbol>
     <symbol id="lucide-menu" viewBox="0 0 24 24">
         <path d="M4 5h16" />
         <path d="M4 12h16" />
